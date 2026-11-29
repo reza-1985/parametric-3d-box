@@ -1,4 +1,4 @@
-const CACHE_NAME = 'parametric-3d-box-v1';
+const CACHE_NAME = 'parametric-3d-box-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
