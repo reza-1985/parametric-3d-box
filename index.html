@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طراح باکس پارامتریک برای پرینت سه‌بعدی</title>
+    <title>طراح باکس پارامتریک برای پرینت سه‌بعدی</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="طراح باکس" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -112,6 +119,7 @@
       <button id="btn-preset-desk" type="button" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 border border-zinc-700 transition text-center whitespace-nowrap">نظم‌دهنده میز</button>
       <button id="btn-preset-elec" type="button" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 border border-zinc-700 transition text-center whitespace-nowrap">باکس الکترونیک</button>
       <button id="btn-open-projects" type="button" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition text-center whitespace-nowrap">ذخیره و طرح‌ها</button>
+      <button id="btn-install-app" type="button" class="hidden px-2 py-1.5 text-[11px] font-bold rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/45 transition text-center whitespace-nowrap">نصب اپلیکیشن</button>
       <button id="btn-reset-defaults" type="button" class="px-2 py-1.5 text-[10.5px] font-medium rounded-lg bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/35 transition flex items-center justify-center gap-1 whitespace-nowrap">
         <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15" />
@@ -3897,6 +3905,29 @@
       resetCamera();
       animate();
     });
+
+    // PWA Service Worker & Install Prompt
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('btn-install-app');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.classList.remove('hidden');
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (err) {}
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+    }
   </script>
 </body>
 </html>
