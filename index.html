@@ -108,6 +108,7 @@
     <div class="w-full sm:w-auto flex items-center gap-1.5 flex-nowrap">
       <button id="btn-preset-desk" type="button" class="px-2 py-1 text-[11px] font-medium rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 border border-zinc-700 transition whitespace-nowrap">نظم‌دهنده میز</button>
       <button id="btn-preset-elec" type="button" class="px-2 py-1 text-[11px] font-medium rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 border border-zinc-700 transition whitespace-nowrap">باکس الکترونیک</button>
+      <button id="btn-open-projects" type="button" class="px-2 py-1 text-[11px] font-medium rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition whitespace-nowrap">ذخیره و طرح‌ها</button>
       <button id="btn-reset-defaults" type="button" class="mr-auto sm:mr-0 px-2 py-1 text-[10.5px] font-medium rounded-lg bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/35 transition flex items-center gap-1 whitespace-nowrap shrink-0">
         <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15" />
@@ -124,7 +125,7 @@
       <!-- Tabs -->
       <div class="grid grid-cols-6 gap-1 p-1.5 border-b border-zinc-800/80 bg-zinc-900/80 shrink-0">
         <button type="button" data-tab="dims" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition">ابعاد</button>
-        <button type="button" data-tab="grid" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-slate-200 hover:bg-zinc-800/70 border border-transparent transition">تقسیم</button>
+        <button type="button" data-tab="grid" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-slate-200 hover:bg-zinc-800/70 border border-transparent transition">داخلی</button>
         <button type="button" data-tab="cutouts" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-slate-200 hover:bg-zinc-800/70 border border-transparent transition">پورت</button>
         <button type="button" data-tab="vents" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-slate-200 hover:bg-zinc-800/70 border border-transparent transition">تهویه</button>
         <button type="button" data-tab="text" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-slate-200 hover:bg-zinc-800/70 border border-transparent transition">متن</button>
@@ -279,6 +280,107 @@
             <span>ابعاد هر خانه داخلی:</span>
             <span id="cell-size-text" class="num font-semibold text-amber-300">85.2 × 60.2 mm</span>
           </div>
+          <!-- PCB Standoffs (4 mounting posts on box floor) -->
+          <div class="pt-2 border-t border-zinc-800/80 space-y-3">
+            <div class="studio-card rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-200">پایه نصب برد در کف باکس</p>
+                <p class="text-xs text-slate-400">۴ پایه پیچ برای ثابت کردن برد الکترونیکی</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="toggle-pcb" type="checkbox" class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+              </label>
+            </div>
+
+            <div id="pcb-settings-group" class="studio-card rounded-2xl p-3.5 space-y-2.5 opacity-40 pointer-events-none transition-opacity">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-pcb-dx" class="text-slate-300">فاصله طولی پیچ‌های برد</label>
+                  <div class="flex items-center gap-1">
+                    <input id="num-pcb-dx" type="number" min="10" max="180" step="1" value="50" class="num w-14 px-1.5 py-0.5 text-xs text-center bg-zinc-950 border border-zinc-700 rounded text-amber-300" />
+                    <span class="text-[11px] text-slate-400">mm</span>
+                  </div>
+                </div>
+                <input id="input-pcb-dx" type="range" min="10" max="180" step="1" value="50" class="w-full" />
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-pcb-dy" class="text-slate-300">فاصله عرضی پیچ‌های برد</label>
+                  <div class="flex items-center gap-1">
+                    <input id="num-pcb-dy" type="number" min="10" max="180" step="1" value="35" class="num w-14 px-1.5 py-0.5 text-xs text-center bg-zinc-950 border border-zinc-700 rounded text-amber-300" />
+                    <span class="text-[11px] text-slate-400">mm</span>
+                  </div>
+                </div>
+                <input id="input-pcb-dy" type="range" min="10" max="180" step="1" value="35" class="w-full" />
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-pcb-h" class="text-slate-300">ارتفاع پایه برد از کف</label>
+                  <div class="flex items-center gap-1">
+                    <input id="num-pcb-h" type="number" min="3" max="25" step="0.5" value="6" class="num w-14 px-1.5 py-0.5 text-xs text-center bg-zinc-950 border border-zinc-700 rounded text-amber-300" />
+                    <span class="text-[11px] text-slate-400">mm</span>
+                  </div>
+                </div>
+                <input id="input-pcb-h" type="range" min="3" max="25" step="0.5" value="6" class="w-full" />
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-pcb-hole" class="text-slate-300">قطر سوراخ پیچ برد</label>
+                  <div class="flex items-center gap-1">
+                    <input id="num-pcb-hole" type="number" min="1.6" max="4.5" step="0.2" value="2.8" class="num w-14 px-1.5 py-0.5 text-xs text-center bg-zinc-950 border border-zinc-700 rounded text-amber-300" />
+                    <span class="text-[11px] text-slate-400">mm</span>
+                  </div>
+                </div>
+                <input id="input-pcb-hole" type="range" min="1.6" max="4.5" step="0.2" value="2.8" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Wall / Desk Mounting Ears -->
+          <div class="pt-2 border-t border-zinc-800/80 space-y-3">
+            <div class="studio-card rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-200">گوشواره نصب روی دیوار یا میز</p>
+                <p class="text-xs text-slate-400">دو زائده سوراخ‌دار در کنار بدنه</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="toggle-ears" type="checkbox" class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+              </label>
+            </div>
+
+            <div id="ears-settings-group" class="studio-card rounded-2xl p-3.5 space-y-2.5 opacity-40 pointer-events-none transition-opacity">
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-earsside="x" class="ears-side-btn py-1.5 text-xs font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition">چپ و راست (طول)</button>
+                <button type="button" data-earsside="z" class="ears-side-btn py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition">جلو و عقب (عرض)</button>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-ear-hole" class="text-slate-300">قطر سوراخ پیچ دیوار</label>
+                  <div class="flex items-center gap-1">
+                    <input id="num-ear-hole" type="number" min="3.0" max="8.0" step="0.2" value="4.6" class="num w-14 px-1.5 py-0.5 text-xs text-center bg-zinc-950 border border-zinc-700 rounded text-amber-300" />
+                    <span class="text-[11px] text-slate-400">mm</span>
+                  </div>
+                </div>
+                <input id="input-ear-hole" type="range" min="3.0" max="8.0" step="0.2" value="4.6" class="w-full" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-ear-thick" class="text-slate-300">ضخامت گوشواره</label>
+                  <div class="flex items-center gap-1">
+                    <input id="num-ear-thick" type="number" min="2.0" max="6.0" step="0.2" value="3.2" class="num w-14 px-1.5 py-0.5 text-xs text-center bg-zinc-950 border border-zinc-700 rounded text-amber-300" />
+                    <span class="text-[11px] text-slate-400">mm</span>
+                  </div>
+                </div>
+                <input id="input-ear-thick" type="range" min="2.0" max="6.0" step="0.2" value="3.2" class="w-full" />
+              </div>
+            </div>
+          </div>
+
           <div class="pt-3 border-t border-zinc-800/80">
             <button id="btn-reset-grid" type="button" class="w-full py-2 px-3 rounded-xl bg-zinc-900/90 hover:bg-amber-950/40 text-zinc-400 hover:text-amber-300 border border-zinc-800 hover:border-amber-500/35 text-xs font-medium transition flex items-center justify-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -694,14 +796,23 @@
             <!-- Lid Type -->
             <div class="studio-card rounded-2xl p-3.5 space-y-2">
               <span class="text-sm font-medium text-slate-200 block">نوع درپوش</span>
-              <div class="grid grid-cols-2 gap-1.5 pt-1">
-                <button type="button" data-lidtype="inset-screw" class="lid-type-btn px-2 py-2 text-xs font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition">توکار با پیچ (الکترونیکی)</button>
-                <button type="button" data-lidtype="outer" class="lid-type-btn px-2 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition">روکار (لبه‌دار بیرونی)</button>
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <button type="button" data-lidtype="inset-screw" class="lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition">توکار با پیچ</button>
+                <button type="button" data-lidtype="sliding" class="lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition">کشویی ریلی</button>
+                <button type="button" data-lidtype="outer" class="lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition">روکار لبه‌دار</button>
               </div>
             </div>
 
-            <!-- Screw Diameter (for inset-screw) -->
-            <div id="screw-setting-box" class="studio-card rounded-2xl p-3.5 space-y-2">
+            <!-- Screw Diameter & Brass Insert (for inset-screw) -->
+            <div id="screw-setting-box" class="studio-card rounded-2xl p-3.5 space-y-2.5">
+              <div class="space-y-1.5 pb-2 border-b border-zinc-700/60">
+                <span class="text-xs font-medium text-slate-300 block">نوع رزوه پایه پیچ:</span>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-thread="plastic" class="thread-type-btn py-1.5 text-[11px] font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition">پیچ مستقیم در پلاستیک</button>
+                  <button type="button" data-thread="insert" class="thread-type-btn py-1.5 text-[11px] font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition">مهره برنجی حرارتی</button>
+                </div>
+                <p id="brass-insert-info" class="hidden text-[11px] text-amber-300/90">قطر سوراخ پایه پیچ خودکار برای مهره برنجی استاندارد تنظیم می‌شود.</p>
+              </div>
               <div class="flex items-center justify-between text-sm">
                 <label for="input-screw" class="font-medium text-slate-200">قطر پیچ گوشه‌ها (مثلاً M3)</label>
                 <div class="flex items-center gap-1.5">
@@ -890,6 +1001,37 @@
     </div>
   </div>
 
+  <!-- Save & Load Projects Modal -->
+  <div id="projects-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700/80 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">ذخیره و مدیریت طرح‌ها</h3>
+        <button id="btn-close-projects" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs">بستن</button>
+      </div>
+
+      <!-- Save Current Project -->
+      <div class="flex gap-2">
+        <input id="input-project-name" type="text" maxlength="40" placeholder="نام طرح (مثلاً: باکس مودم)" class="flex-1 px-3 py-2 text-xs bg-zinc-950 border border-zinc-700 rounded-xl text-amber-200 focus:outline-none focus:border-amber-400" />
+        <button id="btn-save-project" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition shrink-0">ذخیره</button>
+      </div>
+
+      <!-- JSON File Export / Import -->
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-zinc-800">
+        <button id="btn-export-json" type="button" class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-slate-200 text-xs font-medium border border-zinc-700 transition">خروجی فایل تنظیمات</button>
+        <label class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-300 text-xs font-medium border border-zinc-700 transition text-center cursor-pointer">
+          <span>وارد کردن فایل تنظیمات</span>
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- Saved Projects List -->
+      <div class="space-y-2 overflow-y-auto flex-1 pr-0.5">
+        <h4 class="text-xs font-bold text-slate-400">طرح‌های ذخیره‌شده در مرورگر</h4>
+        <div id="saved-projects-list" class="space-y-1.5 text-xs text-slate-400"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // Application State
@@ -908,6 +1050,16 @@
       divHeightPct: 100,
       hasLid: true,
       lidType: 'inset-screw',
+      threadType: 'plastic', // 'plastic' | 'insert'
+      pcbEnabled: false,
+      pcbDistX: 50,
+      pcbDistY: 35,
+      pcbHeight: 6,
+      pcbHole: 2.8,
+      earsEnabled: false,
+      earsSide: 'x', // 'x' | 'z'
+      earHole: 4.6,
+      earThick: 3.2,
       screwDiam: 3.0,
       bossWall: 2.0,
       screwHeadDiam: 5.8,
@@ -944,7 +1096,17 @@
       divThick: 1.6,
       divHeightPct: 100,
       hasLid: true,
-      lidType: 'inset-screw', // 'inset-screw' | 'outer'
+      lidType: 'inset-screw',
+      threadType: 'plastic', // 'plastic' | 'insert'
+      pcbEnabled: false,
+      pcbDistX: 50,
+      pcbDistY: 35,
+      pcbHeight: 6,
+      pcbHole: 2.8,
+      earsEnabled: false,
+      earsSide: 'x', // 'x' | 'z'
+      earHole: 4.6,
+      earThick: 3.2, // 'inset-screw' | 'outer'
       screwDiam: 3.0,
       bossWall: 2.0,
       screwHeadDiam: 5.8,
@@ -1542,7 +1704,11 @@
       }
 
       // Corner Screw Boss Parameters (compact cylindrical boss tucked tightly into the corner)
-      const screwHoleR = Math.max(0.8, (state.screwDiam - 0.3) / 2);
+      // Heat-set brass insert standard hole diameters (M2->3.2, M2.5->3.6, M3->4.2, M4->5.6, M5->6.8)
+      const insertDiam = state.screwDiam <= 2.2 ? 3.2 : state.screwDiam <= 2.7 ? 3.6 : state.screwDiam <= 3.4 ? 4.2 : state.screwDiam <= 4.4 ? 5.6 : 6.8;
+      const screwHoleR = state.threadType === 'insert'
+        ? (insertDiam / 2)
+        : Math.max(0.8, (state.screwDiam - 0.3) / 2);
       const lidHoleR = (state.screwDiam + 0.4) / 2;
       const bossWall = Math.max(1.0, state.bossWall);
       const bossR = screwHoleR + bossWall;
@@ -1836,7 +2002,49 @@
 
       addSideWall('front', spanX);
       addSideWall('back', spanX);
-      addSideWall('right', spanZ);
+      if (state.hasLid && state.lidType === 'sliding') {
+        // Lower the right wall slightly so the sliding lid glides in cleanly from the +X side
+        const slideClearance = Math.min(innerH - 2, bottom + state.tolerance + 0.6);
+        const origWallBodyH = wallBodyH;
+        const rightSlideH = Math.max(2, innerH - slideClearance);
+        const slideWallShape = new THREE.Shape();
+        const hsZ = spanZ / 2;
+        slideWallShape.moveTo(-hsZ, 0);
+        slideWallShape.lineTo(hsZ, 0);
+        slideWallShape.lineTo(hsZ, rightSlideH);
+        slideWallShape.lineTo(-hsZ, rightSlideH);
+        slideWallShape.closePath();
+        const rightSlideGeo = new THREE.ExtrudeGeometry(slideWallShape, { depth: wall, bevelEnabled: false });
+        rightSlideGeo.rotateY(Math.PI / 2);
+        const rightSlideMesh = new THREE.Mesh(rightSlideGeo, material);
+        rightSlideMesh.position.set(L / 2 - wall, bottom, 0);
+        rightSlideMesh.castShadow = true;
+        rightSlideMesh.receiveShadow = false;
+        boxGroup.add(rightSlideMesh);
+
+        // Internal guide rails along front (+Z), back (-Z), and left (-X) walls to support sliding lid
+        const railW = Math.min(2.4, Math.max(1.4, wall * 0.75));
+        const railH = 2.0;
+        const railY = bottom + innerH - bottom - state.tolerance - railH / 2 - 0.3;
+        if (railY > bottom + railH) {
+          const railXGeo = new THREE.BoxGeometry(Math.max(4, innerL - 1), railH, railW);
+          [innerW / 2 - railW / 2, -(innerW / 2 - railW / 2)].forEach((zP) => {
+            const rm = new THREE.Mesh(railXGeo, material);
+            rm.position.set(0, railY, zP);
+            rm.castShadow = true;
+            rm.receiveShadow = false;
+            boxGroup.add(rm);
+          });
+          const railZGeo = new THREE.BoxGeometry(railW, railH, Math.max(4, innerW - 1));
+          const rmLeft = new THREE.Mesh(railZGeo, material);
+          rmLeft.position.set(-(innerL / 2 - railW / 2), railY, 0);
+          rmLeft.castShadow = true;
+          rmLeft.receiveShadow = false;
+          boxGroup.add(rmLeft);
+        }
+      } else {
+        addSideWall('right', spanZ);
+      }
       addSideWall('left', spanZ);
 
       // 4 Corner Posts (solidly integrated with screw bosses when inset-screw lid is active)
@@ -1934,7 +2142,7 @@
       });
 
       // 2b. Unified Filleted Top Rim of Box (smoothly rounds the entire top edge of the box)
-      if (topFillet > 0.04) {
+      if (topFillet > 0.04 && !(state.hasLid && state.lidType === 'sliding')) {
         const topRimShape = createRoundedRectShape(L, W, r);
         if (hasCornerBosses) {
           // Local inner corner curve from (wall, -bossExtent) to (bossExtent, -wall)
@@ -2037,6 +2245,82 @@
         }
       }
 
+      // 3b. PCB Standoffs on Box Floor
+      let extraFeaturesVol = 0;
+      if (state.pcbEnabled) {
+        const pcbH = Math.min(state.pcbHeight, Math.max(2, innerH - 2));
+        const pHoleR = Math.max(0.7, state.pcbHole / 2);
+        const pOuterR = pHoleR + 1.8;
+        const maxDx = Math.max(2, innerL - 2 * pOuterR - 2);
+        const maxDy = Math.max(2, innerW - 2 * pOuterR - 2);
+        const halfDx = Math.min(state.pcbDistX, maxDx) / 2;
+        const halfDy = Math.min(state.pcbDistY, maxDy) / 2;
+
+        const postShape = new THREE.Shape();
+        postShape.absarc(0, 0, pOuterR, 0, Math.PI * 2, false);
+        const postHole = new THREE.Path();
+        postHole.absarc(0, 0, pHoleR, 0, Math.PI * 2, true);
+        postShape.holes.push(postHole);
+        const postGeo = extrudeVertical(postShape, pcbH, 0);
+
+        [[-halfDx, -halfDy], [halfDx, -halfDy], [-halfDx, halfDy], [halfDx, halfDy]].forEach(([px, pz]) => {
+          const pm = new THREE.Mesh(postGeo, material);
+          pm.position.set(px, bottom, pz);
+          pm.castShadow = true;
+          pm.receiveShadow = false;
+          boxGroup.add(pm);
+        });
+        extraFeaturesVol += 4 * Math.PI * (pOuterR * pOuterR - pHoleR * pHoleR) * pcbH;
+      }
+
+      // 3c. Wall / Desk Mounting Ears
+      if (state.earsEnabled) {
+        const eHoleR = Math.max(1.2, state.earHole / 2);
+        const earR = eHoleR + 3.2;
+        const earLen = earR * 2.1;
+        const earT = Math.min(state.earThick, H);
+
+        // Rounded tab shape pointing outward in +X
+        const earShape = new THREE.Shape();
+        earShape.moveTo(-1.0, -earR);
+        earShape.lineTo(earLen - earR, -earR);
+        earShape.absarc(earLen - earR, 0, earR, -Math.PI / 2, Math.PI / 2, false);
+        earShape.lineTo(-1.0, earR);
+        earShape.closePath();
+
+        const eHole = new THREE.Path();
+        eHole.absarc(earLen - earR, 0, eHoleR, 0, Math.PI * 2, true);
+        earShape.holes.push(eHole);
+
+        const earGeo = extrudeVertical(earShape, earT, 0);
+
+        if (state.earsSide === 'x') {
+          const earRMesh = new THREE.Mesh(earGeo, material);
+          earRMesh.position.set(L / 2, 0, 0);
+          earRMesh.castShadow = true;
+          boxGroup.add(earRMesh);
+
+          const earLMesh = new THREE.Mesh(earGeo, material);
+          earLMesh.rotation.y = Math.PI;
+          earLMesh.position.set(-L / 2, 0, 0);
+          earLMesh.castShadow = true;
+          boxGroup.add(earLMesh);
+        } else {
+          const earFMesh = new THREE.Mesh(earGeo, material);
+          earFMesh.rotation.y = -Math.PI / 2;
+          earFMesh.position.set(0, 0, W / 2);
+          earFMesh.castShadow = true;
+          boxGroup.add(earFMesh);
+
+          const earBMesh = new THREE.Mesh(earGeo, material);
+          earBMesh.rotation.y = Math.PI / 2;
+          earBMesh.position.set(0, 0, -W / 2);
+          earBMesh.castShadow = true;
+          boxGroup.add(earBMesh);
+        }
+        extraFeaturesVol += 2 * (earLen * earR * 2 - Math.PI * eHoleR * eHoleR) * earT;
+      }
+
       // 4. Lid Geometry
       let lidVolume = 0;
       const lidTopThick = bottom;
@@ -2137,6 +2421,29 @@
           });
 
           lidVolume = (L * W * lidTopThick) + (2 * segSpanX * lipThick * lipH) + (2 * segSpanZ * lipThick * lipH);
+        } else if (state.lidType === 'sliding') {
+          // Sliding Rail Lid: glides cleanly into the top cavity from the +X side, with a thumb grip ridge
+          const slideL = Math.max(8, innerL + wall - state.tolerance);
+          const slideW = Math.max(8, innerW - 2 * state.tolerance);
+          const slideR = Math.max(0, Math.min(innerR, 2.5));
+          const slideShape = createRoundedRectShape(slideL, slideW, slideR);
+          const slideGeo = extrudeVertical(slideShape, lidTopThick, Math.min(safeFillet, 0.4));
+          const slideMesh = new THREE.Mesh(slideGeo, material);
+          slideMesh.castShadow = true;
+          slideMesh.receiveShadow = false;
+          lidGroup.add(slideMesh);
+
+          // Thumb pull grip ribs near the +X edge of the sliding lid
+          const gripW = Math.min(20, slideW * 0.45);
+          const gripGeo = new THREE.BoxGeometry(1.6, 1.0, gripW);
+          [0, 3.2].forEach((dxGrip) => {
+            const gm = new THREE.Mesh(gripGeo, material);
+            gm.position.set(slideL / 2 - 5 - dxGrip, lidTopThick + 0.5, 0);
+            gm.castShadow = true;
+            lidGroup.add(gm);
+          });
+
+          lidVolume = slideL * slideW * lidTopThick;
         } else {
           // Outer skirt lid
           const lidOuterL = L + 2 * wall + 2 * state.tolerance;
@@ -2239,15 +2546,20 @@
           lidGroup.position.set(0, H + state.lidLip + bottom + 22, 0);
         } else {
           boxGroup.position.set(0, 0, 0);
-          lidGroup.rotation.set(Math.PI, 0, 0);
-          lidGroup.position.set(0, H + bottom + 0.15, 0);
+          if (state.lidType === 'sliding') {
+            lidGroup.rotation.set(0, 0, 0);
+            lidGroup.position.set(wall / 2, H - bottom - 0.1, 0);
+          } else {
+            lidGroup.rotation.set(Math.PI, 0, 0);
+            lidGroup.position.set(0, H + bottom + 0.15, 0);
+          }
         }
       }
 
       // Update Stats
       const boxOuterArea = L * W - (4 - Math.PI) * r * r;
       const boxInnerArea = innerL * innerW - (4 - Math.PI) * innerR * innerR;
-      const bodyVolMm3 = (boxOuterArea * bottom) + ((boxOuterArea - boxInnerArea) * innerH) + dividerVolume + pillarVolume;
+      const bodyVolMm3 = (boxOuterArea * bottom) + ((boxOuterArea - boxInnerArea) * innerH) + dividerVolume + pillarVolume + extraFeaturesVol;
       const totalVolCm3 = (bodyVolMm3 + lidVolume) / 1000;
       const weightGrams = totalVolCm3 * 1.24;
 
@@ -2435,6 +2747,7 @@
     document.getElementById('toggle-vent').addEventListener('change', (e) => {
       state.ventEnabled = e.target.checked;
       syncVentButtonsUI();
+      syncMountUI();
       rebuildModels();
     });
 
@@ -2526,8 +2839,8 @@
         document.querySelectorAll('.lid-type-btn').forEach((b) => {
           const active = b.dataset.lidtype === state.lidType;
           b.className = active
-            ? 'lid-type-btn px-2 py-2 text-xs font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition'
-            : 'lid-type-btn px-2 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition';
+            ? 'lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition'
+            : 'lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition';
         });
         document.getElementById('screw-setting-box').classList.toggle('hidden', state.lidType !== 'inset-screw');
         rebuildModels();
@@ -3166,9 +3479,25 @@
       document.getElementById('input-div-height').value = state.divHeightPct;
       document.getElementById('val-div-height').textContent = `${state.divHeightPct}%`;
 
+      state.pcbEnabled = DEFAULT_STATE.pcbEnabled;
+      state.pcbDistX = DEFAULT_STATE.pcbDistX;
+      state.pcbDistY = DEFAULT_STATE.pcbDistY;
+      state.pcbHeight = DEFAULT_STATE.pcbHeight;
+      state.pcbHole = DEFAULT_STATE.pcbHole;
+      state.earsEnabled = DEFAULT_STATE.earsEnabled;
+      state.earsSide = DEFAULT_STATE.earsSide;
+      state.earHole = DEFAULT_STATE.earHole;
+      state.earThick = DEFAULT_STATE.earThick;
+      setPairInput('input-pcb-dx', 'num-pcb-dx', state.pcbDistX);
+      setPairInput('input-pcb-dy', 'num-pcb-dy', state.pcbDistY);
+      setPairInput('input-pcb-h', 'num-pcb-h', state.pcbHeight);
+      setPairInput('input-pcb-hole', 'num-pcb-hole', state.pcbHole);
+      setPairInput('input-ear-hole', 'num-ear-hole', state.earHole);
+      setPairInput('input-ear-thick', 'num-ear-thick', state.earThick);
+      syncMountUI();
       syncAllSliderTracks();
       rebuildModels();
-      showToast('تنظیمات تقسیم‌بندی به حالت اولیه برگشت!');
+      showToast('تنظیمات داخلی و نصب به حالت اولیه برگشت!');
     });
 
     document.getElementById('btn-reset-cutouts').addEventListener('click', () => {
@@ -3221,6 +3550,8 @@
     document.getElementById('btn-reset-lid').addEventListener('click', () => {
       state.hasLid = DEFAULT_STATE.hasLid;
       state.lidType = DEFAULT_STATE.lidType;
+      state.threadType = DEFAULT_STATE.threadType;
+      syncMountUI();
       state.screwDiam = DEFAULT_STATE.screwDiam;
       state.bossWall = DEFAULT_STATE.bossWall;
       state.screwHeadDiam = DEFAULT_STATE.screwHeadDiam;
@@ -3266,6 +3597,251 @@
       syncAllSliderTracks();
       rebuildModels();
       showToast('تنظیمات درپوش به حالت اولیه برگشت!');
+    });
+
+    // =========================================================================
+    // PCB Standoffs, Wall Mounting Ears, Brass Inserts & Project Save/Load
+    // =========================================================================
+    bindPair('input-pcb-dx', 'num-pcb-dx', 'pcbDistX', parseFloat);
+    bindPair('input-pcb-dy', 'num-pcb-dy', 'pcbDistY', parseFloat);
+    bindPair('input-pcb-h', 'num-pcb-h', 'pcbHeight', parseFloat);
+    bindPair('input-pcb-hole', 'num-pcb-hole', 'pcbHole', parseFloat);
+    bindPair('input-ear-hole', 'num-ear-hole', 'earHole', parseFloat);
+    bindPair('input-ear-thick', 'num-ear-thick', 'earThick', parseFloat);
+
+    function syncMountUI() {
+      document.getElementById('toggle-pcb').checked = state.pcbEnabled;
+      document.getElementById('pcb-settings-group').classList.toggle('opacity-40', !state.pcbEnabled);
+      document.getElementById('pcb-settings-group').classList.toggle('pointer-events-none', !state.pcbEnabled);
+
+      document.getElementById('toggle-ears').checked = state.earsEnabled;
+      document.getElementById('ears-settings-group').classList.toggle('opacity-40', !state.earsEnabled);
+      document.getElementById('ears-settings-group').classList.toggle('pointer-events-none', !state.earsEnabled);
+
+      document.querySelectorAll('.ears-side-btn').forEach((b) => {
+        const active = b.dataset.earsside === state.earsSide;
+        b.className = active
+          ? 'ears-side-btn py-1.5 text-xs font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition'
+          : 'ears-side-btn py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition';
+      });
+
+      document.querySelectorAll('.thread-type-btn').forEach((b) => {
+        const active = b.dataset.thread === state.threadType;
+        b.className = active
+          ? 'thread-type-btn py-1.5 text-[11px] font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition'
+          : 'thread-type-btn py-1.5 text-[11px] font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition';
+      });
+      document.getElementById('brass-insert-info').classList.toggle('hidden', state.threadType !== 'insert');
+    }
+
+    document.getElementById('toggle-pcb').addEventListener('change', (e) => {
+      state.pcbEnabled = e.target.checked;
+      syncMountUI();
+      rebuildModels();
+    });
+    document.getElementById('toggle-ears').addEventListener('change', (e) => {
+      state.earsEnabled = e.target.checked;
+      syncMountUI();
+      rebuildModels();
+    });
+    document.querySelectorAll('.ears-side-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.earsSide = btn.dataset.earsside;
+        syncMountUI();
+        rebuildModels();
+      });
+    });
+    document.querySelectorAll('.thread-type-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.threadType = btn.dataset.thread;
+        syncMountUI();
+        rebuildModels();
+      });
+    });
+
+    // Save & Load Projects (localStorage wrapped in try/catch + JSON file export/import)
+    const STORAGE_KEY = 'parametric_3d_box_projects_v1';
+    const projectsModal = document.getElementById('projects-modal');
+
+    function loadProjectsList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveProjectsList(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function applyFullStateSnapshot(snap) {
+      Object.assign(state, DEFAULT_STATE, snap, {
+        cutouts: Array.isArray(snap.cutouts) ? snap.cutouts.map((c) => ({ ...c })) : [],
+        texts: Array.isArray(snap.texts) ? snap.texts.map((t) => ({ ...t })) : [],
+        ventWalls: snap.ventWalls ? { ...snap.ventWalls } : { ...DEFAULT_STATE.ventWalls }
+      });
+      material.color.set(state.color);
+
+      setPairInput('input-length', 'num-length', state.length);
+      setPairInput('input-width', 'num-width', state.width);
+      setPairInput('input-height', 'num-height', state.height);
+      setPairInput('input-wall', 'num-wall', state.wall);
+      setPairInput('input-bottom', 'num-bottom', state.bottom);
+      setPairInput('input-radius', 'num-radius', state.radius);
+      setPairInput('input-fillet', 'num-fillet', state.edgeFillet);
+      setPairInput('input-div-thick', 'num-div-thick', state.divThick);
+      setPairInput('input-pcb-dx', 'num-pcb-dx', state.pcbDistX);
+      setPairInput('input-pcb-dy', 'num-pcb-dy', state.pcbDistY);
+      setPairInput('input-pcb-h', 'num-pcb-h', state.pcbHeight);
+      setPairInput('input-pcb-hole', 'num-pcb-hole', state.pcbHole);
+      setPairInput('input-ear-hole', 'num-ear-hole', state.earHole);
+      setPairInput('input-ear-thick', 'num-ear-thick', state.earThick);
+      setPairInput('input-screw', 'num-screw', state.screwDiam);
+      setPairInput('input-boss-wall', 'num-boss-wall', state.bossWall);
+      setPairInput('input-head-diam', 'num-head-diam', state.screwHeadDiam);
+      setPairInput('input-head-depth', 'num-head-depth', state.screwHeadDepth);
+      setPairInput('input-lid-lip', 'num-lid-lip', state.lidLip);
+      setPairInput('input-tolerance', 'num-tolerance', state.tolerance);
+      setPairInput('input-vent-w', 'num-vent-w', state.ventW);
+      setPairInput('input-vent-h', 'num-vent-h', state.ventH);
+      setPairInput('input-vent-x', 'num-vent-x', state.ventX);
+      setPairInput('input-vent-y', 'num-vent-y', state.ventY);
+      setPairInput('input-vent-size', 'num-vent-size', state.ventSize);
+      setPairInput('input-vent-gap', 'num-vent-gap', state.ventGap);
+
+      document.getElementById('input-cols').value = state.cols;
+      document.getElementById('val-cols').textContent = state.cols;
+      document.getElementById('input-rows').value = state.rows;
+      document.getElementById('val-rows').textContent = state.rows;
+      document.getElementById('input-div-height').value = state.divHeightPct;
+      document.getElementById('val-div-height').textContent = `${state.divHeightPct}%`;
+      document.getElementById('toggle-lid').checked = state.hasLid;
+      document.getElementById('lid-settings-group').classList.toggle('opacity-40', !state.hasLid);
+      document.getElementById('lid-settings-group').classList.toggle('pointer-events-none', !state.hasLid);
+      document.getElementById('screw-setting-box').classList.toggle('hidden', state.lidType !== 'inset-screw');
+
+      document.querySelectorAll('.lid-type-btn').forEach((b) => {
+        const active = b.dataset.lidtype === state.lidType;
+        b.className = active
+          ? 'lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition'
+          : 'lid-type-btn px-1.5 py-2 text-[11px] font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition';
+      });
+      document.querySelectorAll('.view-mode-btn').forEach((b) => {
+        const active = b.dataset.view === state.viewMode;
+        b.className = active
+          ? 'view-mode-btn px-2 py-1.5 text-xs font-medium rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition'
+          : 'view-mode-btn px-2 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-slate-400 border border-zinc-700 hover:text-slate-200 transition';
+      });
+      document.querySelectorAll('.color-swatch').forEach((b) => {
+        const active = b.dataset.color === state.color;
+        b.classList.toggle('ring-2', active);
+        b.classList.toggle('ring-white', active);
+        b.classList.toggle('ring-offset-2', active);
+        b.classList.toggle('ring-offset-zinc-900', active);
+      });
+
+      syncMountUI();
+      syncVentButtonsUI();
+      renderCutoutsList();
+      renderTextsList();
+      syncAllSliderTracks();
+      rebuildModels();
+    }
+
+    function renderSavedProjects() {
+      const listEl = document.getElementById('saved-projects-list');
+      const items = loadProjectsList();
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 text-center text-[11px]">هنوز طرحی ذخیره نشده است.</div>';
+        return;
+      }
+      listEl.innerHTML = items.map((p) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-200 truncate">${p.name.replace(/</g, '&lt;')}</div>
+            <div class="text-[11px] text-slate-400 num">${p.data.length}×${p.data.width}×${p.data.height} mm</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-loadproj="${p.id}" class="load-proj-btn px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[11px] font-medium transition">بارگذاری</button>
+            <button type="button" data-delproj="${p.id}" class="del-proj-btn px-2 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] transition">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.load-proj-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = loadProjectsList().find((x) => x.id === btn.dataset.loadproj);
+          if (found) {
+            applyFullStateSnapshot(found.data);
+            projectsModal.classList.add('hidden');
+            showToast(`طرح «${found.name}» بارگذاری شد!`);
+          }
+        });
+      });
+      listEl.querySelectorAll('.del-proj-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = loadProjectsList().filter((x) => x.id !== btn.dataset.delproj);
+          saveProjectsList(next);
+          renderSavedProjects();
+        });
+      });
+    }
+
+    document.getElementById('btn-open-projects').addEventListener('click', () => {
+      renderSavedProjects();
+      projectsModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-projects').addEventListener('click', () => {
+      projectsModal.classList.add('hidden');
+    });
+    projectsModal.addEventListener('click', (e) => {
+      if (e.target === projectsModal) projectsModal.classList.add('hidden');
+    });
+
+    document.getElementById('btn-save-project').addEventListener('click', () => {
+      const nameInput = document.getElementById('input-project-name');
+      const name = nameInput.value.trim() || `باکس ${state.length}×${state.width}×${state.height}`;
+      const list = loadProjectsList();
+      list.unshift({ id: 'proj_' + Date.now(), name, data: JSON.parse(JSON.stringify(state)) });
+      saveProjectsList(list.slice(0, 20));
+      nameInput.value = '';
+      renderSavedProjects();
+      showToast(`طرح «${name}» ذخیره شد!`);
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `box-design-${state.length}x${state.width}x${state.height}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل تنظیمات دانلود شد!');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          applyFullStateSnapshot(parsed);
+          projectsModal.classList.add('hidden');
+          showToast('تنظیمات از فایل با موفقیت بارگذاری شد!');
+        } catch (err) {
+          showToast('فایل انتخاب‌شده معتبر نیست!');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     });
 
     function animate() {
