@@ -1,10 +1,12 @@
-const CACHE_NAME = 'parametric-3d-box-v4';
+const CACHE_NAME = 'parametric-3d-box-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './manifest.json?v=5',
+  './icon-192.png?v=5',
+  './icon-512.png?v=5',
+  './icon-maskable-192.png?v=5',
+  './icon-maskable-512.png?v=5'
 ];
 
 self.addEventListener('install', (event) => {
