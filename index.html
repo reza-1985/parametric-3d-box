@@ -98,7 +98,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col text-slate-100">
+<body class="h-screen overflow-hidden flex flex-col text-slate-100">
   <!-- Header -->
   <header class="border-b border-amber-500/15 bg-zinc-950/80 backdrop-blur-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-lg shadow-black/20">
     <div class="w-full sm:w-auto flex items-center justify-between gap-2">
@@ -137,9 +137,9 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+  <main class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
     <!-- Controls Sidebar -->
-    <aside class="w-full lg:w-[395px] xl:w-[425px] border-b lg:border-b-0 lg:border-l border-amber-500/15 bg-zinc-950/65 backdrop-blur-xl flex flex-col shrink-0 lg:h-[calc(100vh-65px)]">
+    <aside class="order-2 lg:order-1 flex-1 min-h-0 lg:flex-none w-full lg:w-[395px] xl:w-[425px] border-t lg:border-t-0 lg:border-l border-amber-500/15 bg-zinc-950/65 backdrop-blur-xl flex flex-col shrink-0 lg:h-full">
       <!-- Tabs -->
       <div class="grid grid-cols-6 gap-1 p-1.5 border-b border-zinc-800/80 bg-zinc-900/80 shrink-0">
         <button type="button" data-tab="dims" class="tab-btn px-0.5 py-2 text-[11px] font-semibold rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/45 transition">ابعاد</button>
@@ -854,11 +854,11 @@
                   <div class="flex items-center justify-between text-sm">
                     <label for="input-head-diam" class="font-medium text-slate-200">قطر جای گل پیچ</label>
                     <div class="flex items-center gap-1.5">
-                      <input id="num-head-diam" type="number" min="3.5" max="10.0" step="0.2" value="5.8" class="num w-16 px-2 py-1 text-xs text-center bg-zinc-950 border border-zinc-700 rounded-md text-amber-300 focus:outline-none focus:border-amber-400" />
+                      <input id="num-head-diam" type="number" min="3.4" max="10.0" step="0.2" value="5.8" class="num w-16 px-2 py-1 text-xs text-center bg-zinc-950 border border-zinc-700 rounded-md text-amber-300 focus:outline-none focus:border-amber-400" />
                       <span class="text-xs text-slate-400">mm</span>
                     </div>
                   </div>
-                  <input id="input-head-diam" type="range" min="3.5" max="10.0" step="0.2" value="5.8" class="w-full" />
+                  <input id="input-head-diam" type="range" min="3.4" max="10.0" step="0.2" value="5.8" class="w-full" />
                 </div>
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-sm">
@@ -977,7 +977,7 @@
     </aside>
 
     <!-- 3D Viewport -->
-    <section class="relative w-full h-[460px] sm:h-[520px] lg:h-auto lg:flex-1 bg-[radial-gradient(ellipse_at_center,_#25211e_0%,_#131316_65%,_#09090b_100%)] overflow-hidden">
+    <section class="order-1 lg:order-2 relative shrink-0 w-full h-[36vh] min-h-[220px] max-h-[320px] sm:h-[38vh] sm:max-h-[360px] lg:h-full lg:max-h-none lg:flex-1 bg-[radial-gradient(ellipse_at_center,_#25211e_0%,_#131316_65%,_#09090b_100%)] overflow-hidden">
       <div id="canvas-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-none select-none"></div>
 
       <!-- Top-left Viewport Controls -->
@@ -1013,7 +1013,7 @@
       </div>
 
       <!-- Toast Notification -->
-      <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-200 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-xl z-20"></div>
+      <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-200 absolute bottom-12 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-xl z-20"></div>
     </section>
   </main>
 
@@ -1262,7 +1262,7 @@
     const camState = {
       theta: Math.PI / 4,
       phi: Math.PI / 3.2,
-      radius: 230,
+      radius: 260,
       target: new THREE.Vector3(0, 18, 0),
       pointers: new Map(),
       lastPinchDist: 0,
@@ -1302,7 +1302,10 @@
     function resetCamera() {
       camState.theta = Math.PI / 4;
       camState.phi = Math.PI / 3.2;
-      camState.radius = Math.max(170, Math.max(state.length, state.width) * 2.3);
+      const isSideBySide = state.hasLid && state.viewMode === 'bed';
+      camState.radius = isSideBySide
+        ? Math.max(210, Math.max(state.length, state.width) * 2.75)
+        : Math.max(180, Math.max(state.length, state.width) * 2.45);
       camState.target.set(0, state.height * 0.4, 0);
       updateCamera();
     }
@@ -1769,6 +1772,8 @@
       const spanX = Math.max(2, L - 2 * cornerSpan);
       const spanZ = Math.max(2, W - 2 * cornerSpan);
 
+      let wallHolesVol = 0;
+
       function buildWallWithCutouts(wallName, spanLen, customDepth = wall, extraPockets = []) {
         const shape = new THREE.Shape();
         const hs = spanLen / 2;
@@ -1936,6 +1941,10 @@
             }
           }
         }
+
+        shape.holes.forEach((h) => {
+          wallHolesVol += Math.abs(THREE.ShapeUtils.area(h.getPoints(16))) * customDepth;
+        });
 
         extraPockets.forEach((pk) => {
           const hw = pk.w / 2;
@@ -2592,7 +2601,7 @@
       // Update Stats
       const boxOuterArea = L * W - (4 - Math.PI) * r * r;
       const boxInnerArea = innerL * innerW - (4 - Math.PI) * innerR * innerR;
-      const bodyVolMm3 = (boxOuterArea * bottom) + ((boxOuterArea - boxInnerArea) * innerH) + dividerVolume + pillarVolume + extraFeaturesVol;
+      const bodyVolMm3 = Math.max(0, (boxOuterArea * bottom) + ((boxOuterArea - boxInnerArea) * innerH) + dividerVolume + pillarVolume + extraFeaturesVol - wallHolesVol);
       const totalVolCm3 = (bodyVolMm3 + lidVolume) / 1000;
       const weightGrams = totalVolCm3 * 1.24;
 
@@ -2833,6 +2842,7 @@
     });
 
     document.getElementById('btn-reset-vents').addEventListener('click', () => {
+      state.ventEnabled = DEFAULT_STATE.ventEnabled;
       state.ventWalls = { ...DEFAULT_STATE.ventWalls };
       state.ventPattern = DEFAULT_STATE.ventPattern;
       state.ventW = DEFAULT_STATE.ventW;
@@ -2854,6 +2864,7 @@
       setV('input-vent-gap', 'num-vent-gap', state.ventGap);
 
       syncVentButtonsUI();
+      syncMountUI();
       syncAllSliderTracks();
       rebuildModels();
       showToast('تنظیمات تهویه به حالت اولیه برگشت!');
@@ -2917,6 +2928,8 @@
         document.querySelectorAll('.tab-panel').forEach((p) => {
           p.classList.toggle('hidden', p.id !== `panel-${target}`);
         });
+        const scrollContainer = document.querySelector('aside .overflow-y-auto');
+        if (scrollContainer) scrollContainer.scrollTop = 0;
       });
     });
 
