@@ -3,6 +3,7 @@
 یک ابزار تحت وب سبک، سریع و کاملاً فارسی برای طراحی باکس‌های الکترونیکی و نظم‌دهنده‌های سفارشی با پیش‌نمایش زنده سه‌بعدی و خروجی مستقیم فایل آماده پرینت.
 
 🌐 **نسخه آنلاین:** [https://tarrah-box.vercel.app](https://tarrah-box.vercel.app)
+🔗 **نسخه پشتیبان (GitHub Pages):** [https://reza-1985.github.io/parametric-3d-box/](https://reza-1985.github.io/parametric-3d-box/)
 
 ## امکانات اصلی
 
